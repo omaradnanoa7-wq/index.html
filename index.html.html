@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لسيوو سيوو ❤️</title>
+<style>
+body{
+  font-family: Arial;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+.box{
+  background:rgba(0,0,0,0.3);
+  padding:25px;
+  border-radius:20px;
+  width:90%;
+  max-width:420px;
+}
+img{
+  width:220px;
+  border-radius:15px;
+  margin:15px 0;
+}
+button{
+  background:white;
+  color:#ff4f7a;
+  border:none;
+  padding:10px 20px;
+  margin:10px;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+}
+.heart{
+  position:absolute;
+  color:red;
+  font-size:20px;
+  animation:float 4s linear infinite;
+}
+@keyframes float{
+  from{
+    transform:translateY(100vh) scale(1);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-10vh) scale(1.5);
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="app">
+  <h2>مرحبا سيوو سيوو 😍</h2>
+  <p>اضغطي عشان يبدأ شي مهم ❤️</p>
+  <button onclick="start()">ابدئي</button>
+</div>
+
+<script>
+let step = 0;
+
+// أسماء الصور بصيغة JPEG
+let images = [
+  "images/1.JPEG",
+  "images/2.JPEG",
+  "images/3.JPEG",
+  "images/4.JPEG"
+];
+
+// الأسئلة
+let questions = [
+  "مين أحلى بنت بالدنيا؟ 😏",
+  "أكيد أنا محظوظ فيك؟ 😎",
+  "جاهزة للسؤال الخطير؟ 😈",
+  "بتحبيني؟ 🥺"
+];
+
+function start(){
+  nextQuestion();
+}
+
+function nextQuestion(){
+  let app = document.getElementById("app");
+
+  if(step < questions.length){
+
+    let buttonsHTML = "";
+
+    // خيارات مخصصة لكل سؤال
+    if(step === 0){ // مين أحلى بنت بالدنيا؟
+      buttonsHTML = `
+        <button onclick="nextQuestion()">انتي ❤️</button>
+        <button onclick="nextQuestion()">برضو انتي 😍</button>
+      `;
+    }else if(step === 1){ // أكيد أنا محظوظ فيك؟
+      buttonsHTML = `
+        <button onclick="nextQuestion()">أكيد 😎</button>
+        <button onclick="nextQuestion()">طبعاًاااا 😍</button>
+      `;
+    }else if(step === 3){ // بتحبيني؟
+      buttonsHTML = `
+        <button onclick="showLove()">ااه 😍</button>
+        <button id="noBtn">لاا 😜</button>
+      `;
+    }else{ // باقي الأسئلة عادية
+      buttonsHTML = `
+        <button onclick="nextQuestion()">أكيد ❤️</button>
+        <button onclick="nextQuestion()">طبعاً 😍</button>
+      `;
+    }
+
+    app.innerHTML = `
+      <h2>${questions[step]}</h2>
+      <img src="${images[step]}" alt="صورة">
+      <br>
+      ${buttonsHTML}
+    `;
+
+    // إذا وصلنا لسؤال "بتحبيني؟"، فعلنا حركة زر "لاا"
+    if(step === 3){
+      let btn = document.getElementById("noBtn");
+      btn.onmouseover = function(){
+        btn.style.position="absolute";
+        btn.style.left=Math.random() * (window.innerWidth - 100) + "px";
+        btn.style.top=Math.random() * (window.innerHeight - 50) + "px";
+      };
+    }
+
+    step++;
+
+  }else{
+    app.innerHTML=`
+      <h1>بحب ربججج ❤️😍</h1>
+      <p>وأنا كمان بحبك يا حبيبتي 💖<br>Happy Valentine’s Day!</p>
+    `;
+  }
+}
+
+// دالة ظهور القلوب
+function showLove(){
+  for(let i=0;i<30;i++){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20+Math.random()*30) + "px";
+    heart.style.animationDuration = (2+Math.random()*3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },5000);
+  }
+
+  document.getElementById("app").innerHTML=`
+    <h1>بحب ربججج ❤️😍</h1>
+    <p>وأنا كمان بحبك يا حبيبتي 💖<br>Happy Valentine’s Day!</p>
+  `;
+}
+</script>
+
+</body>
+</html>
